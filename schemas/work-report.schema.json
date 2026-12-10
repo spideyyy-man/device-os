@@ -1,0 +1,18 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$id":"https://deviceos.local/schemas/work-report.schema.json",
+ "title":"DeviceOS Agent Work Report","type":"object",
+ "required":["schema_version","event_id","timestamp","agent","work","status"],
+ "properties":{
+  "schema_version":{"type":"string","const":"1.0.0"},
+  "event_id":{"type":"string","minLength":1},
+  "timestamp":{"type":"string","format":"date-time"},
+  "agent":{"type":"object","required":["name"],"properties":{"name":{"type":"string"},"provider":{"type":"string"},"model":{"type":"string"},"session_id":{"type":"string"},"host":{"type":"string"}},"additionalProperties":true},
+  "work":{"type":"object","required":["task"],"properties":{"task":{"type":"string"},"project":{"type":"string"},"work_id":{"type":"string"},"cwd":{"type":"string"},"summary":{"type":"string"}},"additionalProperties":true},
+  "status":{"type":"string","enum":["started","progress","blocked","completed","failed","cancelled"]},
+  "changes":{"type":"object","properties":{"created":{"type":"array","items":{"type":"string"}},"modified":{"type":"array","items":{"type":"string"}},"deleted":{"type":"array","items":{"type":"string"}},"artifacts":{"type":"array","items":{"type":"string"}}},"additionalProperties":true},
+  "verification":{"type":"array","items":{"type":"object","properties":{"command":{"type":"string"},"result":{"type":"string"},"passed":{"type":"boolean"}},"additionalProperties":true}},
+  "resources":{"type":"object","properties":{"duration_seconds":{"type":"number"},"cpu_seconds":{"type":"number"},"peak_memory_mb":{"type":"number"},"estimated_cost":{"type":"number"},"currency":{"type":"string"}},"additionalProperties":true},
+  "blockers":{"type":"array","items":{"type":"string"}},"next_actions":{"type":"array","items":{"type":"string"}},"approval_required":{"type":"boolean"}
+ },"additionalProperties":true
+}
